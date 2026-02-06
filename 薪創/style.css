@@ -1,0 +1,320 @@
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: "Roboto", serif;
+    /* 移除或註解掉原本的背景顏色，除非你想作為圖片載入前的備用 */
+    /* background-color: #FFC6C6; */
+
+    /* 設定背景圖片 */
+    background-image: url('background.jpg'); /* 請確保此路徑正確 */
+
+    /* 確保圖片覆蓋整個元素 */
+    background-size: cover;
+
+    /* 防止圖片重複平鋪 */
+    background-repeat: no-repeat;
+
+    /* 將圖片置中，這樣裁剪時會從圖片的中心開始 */
+    background-position: center center; /* 或者簡寫為 center */
+
+    /* 為了確保 body 元素的高度能撐開，即使內容很少，背景也能顯示。 */
+    /* 這通常是因為 body 本身的高度只會等於內容的高度。 */
+    /* 如果你的 HTML 結構是只有 body 一層，而不是 html, body { height: 100%; } 這樣， */
+    /* 則下面的 min-height 屬性會很有幫助。 */
+    min-height: 100vh; /* 設置最小高度為視窗高度的 100% */
+
+    /* 也可以同時設定 html 和 body，確保整個頁面的高度都被佔據 */
+    /* 如果你的 CSS 是寫在 style.css 並且被 index.html 引入， */
+    /* 通常會建議同時設定 html 和 body */
+}
+
+/* 額外建議：同時設定 html 和 body 確保整體的高度 */
+html, body {
+    margin: 0; /* 移除預設的 margin */
+    padding: 0; /* 移除預設的 padding */
+    height: 100%; /* 確保 html 和 body 的高度都是 100% */
+}
+.card-wrapper {
+    perspective: 1000px;
+    transform: rotate(-90deg);
+}
+
+.card {
+    width: 250px;
+    height: 380px;
+    background-color: #f8f9c1;
+    border: 1px solid;
+    transform-style: preserve-3d;
+    will-change: transform;
+    transition: transform 250ms;
+    box-shadow: inset 5px 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.envelope:hover .card {
+    transform: rotateY(-15deg);
+    transition-delay: 1750ms;
+}
+
+/* Card cover styling */
+.card-cover {
+    position: absolute;
+    inset: 0;
+    text-align: center;
+    outline: 1px solid #000;
+    transform-style: preserve-3d;
+    transform-origin: left;
+    transition: transform 500ms 0ms;
+}
+
+.envelope:hover .card-cover {
+    transform: rotateY(-135deg);
+    transition-delay: 2250ms;
+}
+
+.card-side {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    background-color: #e595fb;
+    display: grid;
+    place-items: center;
+}
+
+.card-side-secondary {
+    background-color: #fff;
+    transform: rotateY(180deg);
+    box-shadow: inset -5px 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.card-title {
+    position: relative;
+    font-weight: 300;
+    text-align: center;
+    user-select: none;
+}
+
+.card-title span {
+    display: block;
+}
+
+.card-title-secondary{
+    font-size: 16px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+.card-title-main {
+    font-family: "Petemoss", serif;
+    font-size: 64px;
+    font-weight: 400;
+}
+
+.card-title-apostrophe {
+    position: absolute;
+    top: 34px;
+    right: 8px;
+    font-size: 8px;
+}
+
+/* Card body styling */
+.card-body {
+    font-family: "Shantell Sans", serif;
+    padding: 14px;
+}
+
+.card-body p {
+    font-size: 13.2px;
+    font-weight: 400;
+}
+.card-body p+p {
+    margin-top: 12px;
+}
+
+/* Envelope styling */
+.envelope {
+    width:390px;
+    height: 250px;
+    background-color: #f5ff84;
+    display: grid;
+    place-content: center;
+    cursor: pointer;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 0 0 1px #000;
+}
+
+.envelope::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-top: 87.5px solid transparent;
+    border-right: 175px solid rgb(255, 255, 255);
+    border-bottom: 125px solid rgb(255, 255, 255);
+    border-left: 175px solid white;
+}
+
+.envelope:hover .card-wrapper {
+    animation: show-card 1500ms 600ms forwards;
+}
+
+.envelope:not(:hover) .card-wrapper {
+    animation: hide-card 1000ms forwards;
+}
+
+/* Keyframes */
+@keyframes show-card {
+    50% {
+        transform: translateY(-85%) rotate(-90deg);
+        z-index: -1;
+    }
+
+    100% {
+        transform: translateY(0) rotate(0deg);
+        z-index: 10;
+    }
+}
+
+@keyframes hide-card {
+    0% {
+        z-index: 20;
+        transform: rotate(0deg);
+    }
+
+    50% {
+        transform: translateY(-85%) rotate(-90deg);
+        z-index: -1;
+    }
+
+    100% {
+        transform: translateY(0) rotate(-90deg);
+
+    }
+}
+
+/* Card lid styling */
+.envelope-lid {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+}
+
+.envelope-lid::before,
+.envelope-lid::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    width: 2px;
+    height: calc(100% - 31.85px);
+    background-color: #000;
+}
+
+.envelope-lid::before {
+    left: 0;
+    transform: rotate(-63.1deg);
+    transform-origin: top left;
+}
+
+.envelope-lid::after {
+    right: 0;
+    transform: rotate(63.1deg);
+    transform-origin: top right;
+}
+
+.envelope-lid-secondary {
+    background-color: #f7f796;
+    clip-path: polygon(50% 38%, 0 0, 100% 0);
+    transition: transform 500ms 1000ms;
+    transform-origin: top;
+}
+
+.envelope:hover .envelope-lid-secondary {
+    transform: rotateX(180deg);
+    transition-delay: 100ms;
+    animation: open-lid-stacking 500ms forwards;
+
+}
+
+.envelope:not(:hover) .envelope-lid-secondary {
+    animation: close-lid-stacking 1250ms forwards;
+
+}
+
+@keyframes open-lid-stacking {
+    50% {
+        z-index: 1;
+    }
+
+    100% {
+        z-index: -1;
+    }
+}
+
+@keyframes close-lid-stacking {
+
+    0%,
+    50% {
+        z-index: -2;
+
+    }
+
+    100% {
+        z-index: 1;
+    }
+}
+
+/* Heart Seal */
+
+.heart-seal {
+    position: absolute;
+    top: 35%; /* 調整到正中間 */
+    left: 50%;
+    transform: translate(-50%, -20%); /* 微微向下偏移壓住信封口 */
+    width: 60px;
+    height: 60px;
+    background-color: #960018; /* 深紅色蠟封 */
+    border-radius: 50%;
+    z-index: 5; /* 確保在最前面 */
+    
+    /* 製作蠟封的不規則邊緣感 */
+    box-shadow: 
+        0 0 0 4px #960018,
+        2px 2px 10px rgba(0,0,0,0.4),
+        inset 2px 2px 4px rgba(255,255,255,0.3);
+    
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+/* 在蠟封中間加上數學符號 */
+.heart-seal::before {
+    content: 'π'; /* 這裡可以換成 Σ 或 💡 */
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 30px;
+    font-weight: bold;
+    font-family: serif;
+}
+
+/* 當滑鼠移上去（信封打開時），封印消失或變透明 */
+.envelope:hover .heart-seal {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1.2);
+    transition-delay: 0.5s;
+}
+
+.signature {
+    text-align: right;      /* 強制文字靠右 */
+    margin-top: 25px;       /* 與上方內文拉開一點距離 */
+    font-weight: bold;      /* 加粗一點點 */
+    color: #333;            /* 顏色深一點比較穩重 */
+    font-size: 14px;        /* 稍微比內文大一點點 */
+}
